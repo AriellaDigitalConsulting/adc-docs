@@ -1,5 +1,6 @@
 // Google Analytics behind a cookie banner. Nothing loads, and no cookie is set, until the visitor accepts.
-// Set PUBLIC_GA_ID (a G-XXXXXXXXXX measurement ID) at build time; without it there is no banner and no analytics.
+// The GA4 measurement ID comes from Footer.astro (PUBLIC_GA_ID at build time overrides it); an empty ID means no banner
+// and no analytics.
 const KEY = 'adc-analytics-consent';
 
 const read = (): string | null => {
@@ -25,7 +26,8 @@ const loadAnalytics = (id: string) => {
     w.dataLayer.push(arguments);
   };
   w.gtag('js', new Date());
-  w.gtag('config', id, { anonymize_ip: true });
+  // GA4 never logs or stores IP addresses, so the old Universal Analytics anonymize_ip flag would do nothing here
+  w.gtag('config', id);
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
